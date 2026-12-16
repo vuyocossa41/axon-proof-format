@@ -1,0 +1,95 @@
+{
+ "format": "axon-proof/v0",
+ "id": "SYNTH-example-0001",
+ "issued_at": "2026-12-15T09:00:00Z",
+ "issuer": {
+  "name": "AXON (SYNTHETIC EXAMPLE KEY)",
+  "key_id": "axon-example-1"
+ },
+ "obligation": {
+  "kind": "SECURED_DEBT",
+  "inferred": true,
+  "obligor": {
+   "company_number": "90000001",
+   "name": "SYNTH ONE LIMITED"
+  },
+  "obligee": [
+   "SYNTH ABL LIMITED"
+  ]
+ },
+ "claims": [
+  {
+   "id": "C1",
+   "text": "The Gazette published a petition to wind up SYNTH ONE LIMITED on 10 December 2026.",
+   "cites": [
+    "F1"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The public register shows a charge in favour of SYNTH ABL LIMITED with no satisfaction filed.",
+   "cites": [
+    "F2"
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "source_kind": "PUBLIC_REGISTER",
+   "source_url": "https://www.thegazette.co.uk/notice/SYNTHETIC",
+   "snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "fetched_at": "2026-12-14T10:00:00Z",
+   "value": "2026-12-10",
+   "ledger": {
+    "seq": 1,
+    "hash": "1111111111111111111111111111111111111111111111111111111111111111"
+   }
+  },
+  {
+   "id": "F2",
+   "source_kind": "PUBLIC_REGISTER",
+   "source_url": "https://find-and-update.company-information.service.gov.uk/company/90000001/charges",
+   "snapshot_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "fetched_at": "2026-12-14T10:00:01Z",
+   "value": "outstanding",
+   "ledger": {
+    "seq": 2,
+    "hash": "2222222222222222222222222222222222222222222222222222222222222222"
+   }
+  }
+ ],
+ "ledger_head": "2222222222222222222222222222222222222222222222222222222222222222",
+ "policy": {
+  "id": "gazette/2-default",
+  "sha256": "787a720262a13e8250e61852cbf489ccb723457b16df675075870077d3c36789",
+  "body": {
+   "rule": "gazette/2",
+   "trigger_codes": [
+    "2450"
+   ],
+   "excluded": [
+    "2410",
+    "2452",
+    "2441",
+    "2432"
+   ]
+  }
+ },
+ "verdict": {
+  "rule_version": "gazette/2",
+  "value": "PROMOTED",
+  "reason": "gazette insolvency notice",
+  "as_of": "2026-12-14"
+ },
+ "limits": [
+  "SYNTHETIC example: the company, notice and hashes are made up.",
+  "The register does not show amounts."
+ ],
+ "proof_sha256": "344c51b1a938ed119c6bfb6b7ddfe6f19c3f33916b0c40f3d710449623c03359",
+ "signature": {
+  "alg": "Ed25519",
+  "key_id": "axon-example-1",
+  "sig": "Hs0xBVmwZKfGwOy30G85Y0/1K50QFUp/jVhzWy2QuiyJqdZ7T86In4p/RbCsB/kgOLer5QOAh7yyTZcErps4BQ=="
+ }
+}

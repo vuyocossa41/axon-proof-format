@@ -1,0 +1,247 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "axon-proof-v0.schema.json",
+ "title": "AXON open proof format v0",
+ "type": "object",
+ "required": [
+  "format",
+  "id",
+  "issued_at",
+  "issuer",
+  "obligation",
+  "claims",
+  "facts",
+  "policy",
+  "verdict",
+  "proof_sha256",
+  "signature"
+ ],
+ "properties": {
+  "format": {
+   "type": "string",
+   "enum": [
+    "axon-proof/v0"
+   ]
+  },
+  "id": {
+   "type": "string"
+  },
+  "issued_at": {
+   "type": "string"
+  },
+  "issuer": {
+   "type": "object",
+   "required": [
+    "name",
+    "key_id"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "key_id": {
+     "type": "string"
+    }
+   }
+  },
+  "obligation": {
+   "type": "object",
+   "required": [
+    "kind"
+   ],
+   "properties": {
+    "kind": {
+     "type": "string"
+    },
+    "inferred": {
+     "type": "boolean"
+    },
+    "obligor": {
+     "type": "object"
+    },
+    "obligee": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "claims": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "text",
+     "cites"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     },
+     "cites": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "facts": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "source_kind",
+     "source_url",
+     "snapshot_sha256",
+     "fetched_at"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "source_kind": {
+      "type": "string",
+      "enum": [
+       "PUBLIC_REGISTER",
+       "THIRD_PARTY"
+      ]
+     },
+     "source_url": {
+      "type": "string"
+     },
+     "snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "fetched_at": {
+      "type": "string"
+     },
+     "value": {},
+     "ledger": {
+      "type": "object",
+      "required": [
+       "seq",
+       "hash"
+      ],
+      "properties": {
+       "seq": {
+        "type": "integer"
+       },
+       "hash": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+       }
+      }
+     },
+     "attestation": {
+      "type": "object",
+      "required": [
+       "alg",
+       "key_id",
+       "sig"
+      ],
+      "properties": {
+       "alg": {
+        "type": "string",
+        "enum": [
+         "Ed25519"
+        ]
+       },
+       "key_id": {
+        "type": "string"
+       },
+       "sig": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "ledger_head": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "policy": {
+   "type": "object",
+   "required": [
+    "id",
+    "sha256"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "body": {}
+   }
+  },
+  "verdict": {
+   "type": "object",
+   "required": [
+    "rule_version",
+    "value"
+   ],
+   "properties": {
+    "rule_version": {
+     "type": "string"
+    },
+    "value": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "as_of": {
+     "type": "string"
+    }
+   }
+  },
+  "limits": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "proof_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "signature": {
+   "type": "object",
+   "required": [
+    "alg",
+    "key_id",
+    "sig"
+   ],
+   "properties": {
+    "alg": {
+     "type": "string",
+     "enum": [
+      "Ed25519"
+     ]
+    },
+    "key_id": {
+     "type": "string"
+    },
+    "sig": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}
